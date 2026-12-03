@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ink & Insight — a place for ideas worth sharing." />
+  <title>Ink & Insight — Blog Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">i.</span><span>ink<span class="brand-amp">&</span>insight</span></a>
+    <nav><a href="#home" class="nav-link active">Discover</a><a href="#write" class="nav-link">Write</a><a href="#about" class="nav-link">About</a></nav>
+    <div class="header-actions"><span id="userLabel" class="user-label">Welcome, reader</span><button id="authButton" class="button button-dark">Sign in</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">A SPACE FOR IDEAS</p><h1>Stories that make<br><em>you think.</em></h1><p class="hero-text">A community for curious minds. Read something new, share what you know, and join the conversation.</p><a class="button button-dark hero-button" href="#discover">Explore stories <span>↗</span></a></div>
+      <div class="hero-art"><div class="art-circle"></div><div class="art-note"><span>THE DAILY EDIT</span><strong>Ideas<br>in motion.</strong><small>Read · Reflect · Repeat</small></div><div class="art-line"></div><div class="art-number">01 / 04</div></div>
+    </section>
+
+    <section id="discover" class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">THE COMMUNITY JOURNAL</p><h2>Latest stories<span>.</span></h2></div><div class="filters"><input id="searchInput" type="search" placeholder="Search stories..." aria-label="Search stories"><select id="categoryFilter" aria-label="Filter category"><option value="All">All topics</option><option>Technology</option><option>Design</option><option>Life</option><option>Learning</option><option>General</option></select></div></div>
+      <div id="postGrid" class="post-grid"><div class="empty-state">Loading stories...</div></div>
+    </section>
+
+    <section id="write" class="write-section">
+      <div class="write-intro"><p class="eyebrow">YOUR TURN</p><h2>Have a thought<br>worth sharing?</h2><p>Turn your ideas into a story. Your voice belongs here.</p></div>
+      <form id="postForm" class="editor-card hidden">
+        <div class="editor-top"><div><p class="eyebrow">THE WRITING DESK</p><h3 id="editorTitle">Create a story</h3></div><button type="button" id="cancelEdit" class="text-button">Cancel</button></div>
+        <input type="hidden" id="postId">
+        <label>Title<input id="postTitle" maxlength="140" required placeholder="Give your story a title"></label>
+        <div class="form-row"><label>Topic<select id="postCategory"><option>Technology</option><option>Design</option><option>Life</option><option>Learning</option><option>General</option></select></label><label>Short introduction<input id="postExcerpt" maxlength="240" placeholder="A one-line preview (optional)"></label></div>
+        <label>Your story<textarea id="postContent" rows="7" required minlength="20" maxlength="20000" placeholder="Start writing here..."></textarea></label>
+        <button class="button button-accent" type="submit" id="publishButton">Publish story ↗</button><p id="editorMessage" class="form-message"></p>
+      </form>
+      <div id="writePrompt" class="write-prompt"><span class="prompt-icon">✎</span><h3>Ready when you are.</h3><p>Sign in to publish your first story and take part in the discussion.</p><button id="writeSignIn" class="button button-light">Sign in to write</button></div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="about-heading"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Ideas grow<br><em>when shared.</em></h2><p class="about-lead">Ink & Insight is a community journal for curious people. A place to discover perspectives, share what you are learning, and have thoughtful conversations.</p></div>
+      <div class="about-cards">
+        <article class="about-card"><span class="about-card-number">01 / READ</span><h3>Find a fresh perspective.</h3><p>Explore stories about technology, design, everyday life and learning. Follow your curiosity and take away an idea worth thinking about.</p></article>
+        <article class="about-card"><span class="about-card-number">02 / WRITE</span><h3>Give your ideas a voice.</h3><p>Create an account, publish your own stories, and share experiences or lessons that could help someone else.</p></article>
+        <article class="about-card"><span class="about-card-number">03 / CONNECT</span><h3>Make it a conversation.</h3><p>Leave thoughtful comments, exchange viewpoints, and learn from people with different experiences.</p></article>
+      </div>
+      <div class="about-bottom"><span>CURIOUS MINDS. OPEN PAGES. BETTER CONVERSATIONS.</span><a class="button button-accent" href="#discover">Explore the stories ↗</a></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">i.</span><span>ink<span class="brand-amp">&</span>insight</span></a><span>Write freely. Read widely. © 2026</span></footer>
+
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-backdrop" data-close="auth"></div><div class="modal-card"><button class="modal-close" data-close="auth" aria-label="Close">×</button><p class="eyebrow">JOIN THE COMMUNITY</p><h2 id="authTitle">Welcome back.</h2><div class="auth-tabs"><button id="loginTab" class="tab active">Sign in</button><button id="registerTab" class="tab">Create account</button></div><form id="authForm"><label id="nameField" class="hidden">Your name<input id="authName" autocomplete="name" placeholder="Your name"></label><label>Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><button class="button button-dark full-width" id="authSubmit" type="submit">Sign in</button><p id="authMessage" class="form-message"></p></form></div></div>
+
+  <div id="postModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-backdrop" data-close="post"></div><article class="modal-card post-detail"><button class="modal-close" data-close="post" aria-label="Close">×</button><p id="detailMeta" class="eyebrow"></p><h2 id="detailTitle"></h2><p id="detailExcerpt" class="detail-excerpt"></p><div id="detailContent" class="detail-content"></div><div class="detail-actions" id="detailActions"></div><section class="comments"><h3>Conversation <span id="commentCount">0</span></h3><div id="commentList"></div><form id="commentForm" class="comment-form"><textarea id="commentText" rows="3" maxlength="1000" placeholder="Add a thoughtful comment..." required></textarea><button class="button button-dark" type="submit">Post comment</button></form><p id="commentMessage" class="form-message"></p></section></article></div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
