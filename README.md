@@ -32,6 +32,17 @@ A full-stack blog application built with HTML, CSS, vanilla JavaScript, Node.js,
    ```
 8. Open http://localhost:3000
 
+## Screenshots
+
+### 1. Home Page
+![Ink & Insight Home Page](screenshots/Screenshot%202026-12-03%20220902.png)
+
+### 2. Discover Stories
+![Discover Stories](screenshots/Screenshot%202026-12-03%20220906.png)
+
+### 3. Blog Post and Comments
+![Blog Post and Comments](screenshots/Screenshot%202026-12-03%20221343.png)
+
 ## MongoDB Atlas checklist
 - Cluster is active.
 - Database user exists under Security → Database Access.
